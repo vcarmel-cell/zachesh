@@ -31,6 +31,26 @@
     }
   }
 
+
+  // Compact bar (desktop) and contact dock (phone) appear once the hero's own buttons scroll away.
+  const cta = document.querySelector('.hero-actions');
+  const bars = [document.getElementById('minibar'), document.getElementById('dock')].filter(Boolean);
+  if (cta && bars.length) {
+    let shown = null, queued = false;
+    const update = () => {
+      queued = false;
+      const show = cta.getBoundingClientRect().bottom < 0;
+      if (show === shown) return;
+      shown = show;
+      document.body.classList.toggle('scrolled', show);
+      bars.forEach((bar) => { bar.inert = !show; });
+    };
+    const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    update();
+  }
+
   const y = document.getElementById('year');
   if (y) y.textContent = String(year);
 
