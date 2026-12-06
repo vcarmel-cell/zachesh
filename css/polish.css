@@ -20,7 +20,7 @@ html:has(.polish) { scrollbar-color: #b9b1a8 #faf9f6; scroll-padding-top: 5.5rem
 .polish .quick-contact .intro-primary:hover { background: var(--p-red-dark); transform: translateY(-1px); }
 
 /* ---------- masthead + hero ---------- */
-.polish .site-head .brand--signature { width: min(100%, 40rem); }
+body.polish.logo-led .site-head .brand--signature { width: min(100%, 44rem); }
 .polish .hero .hero-copy h1 {
   font: 700 clamp(1.6rem, 3vw, 2.6rem)/1.2 var(--body);
   color: var(--p-text);
@@ -43,21 +43,24 @@ html:has(.polish) { scrollbar-color: #b9b1a8 #faf9f6; scroll-padding-top: 5.5rem
   background: var(--p-red); vertical-align: .12em;
 }
 .polish .hero-facts span { display: block; margin-top: .2rem; color: var(--p-muted); font-size: .94rem; line-height: 1.4; }
-.polish .intro-nav a:not(.btn) { font-size: 1.02rem; }
+/* the menu now lives in the top bar */
+.polish .intro-nav { display: none; }
 
-/* ---------- compact bar (desktop) ---------- */
+/* ---------- top bar: menu + phone from the first screen; small logo joins once the big one scrolls away ---------- */
 .minibar {
-  position: fixed; inset-inline: 0; top: 0; z-index: 40;
+  position: sticky; top: 0; z-index: 40;
   background: rgba(255, 255, 255, .97);
   border-bottom: 1px solid var(--p-line);
-  box-shadow: 0 8px 24px -18px rgba(33, 30, 28, .55);
-  transform: translateY(calc(-100% - 2rem));
-  visibility: hidden;
-  transition: transform 420ms var(--p-ease), visibility 0s 420ms;
+  transition: box-shadow 300ms;
 }
-.scrolled .minibar { transform: none; visibility: visible; transition: transform 420ms var(--p-ease), visibility 0s; }
+.logo-gone .minibar { box-shadow: 0 8px 24px -18px rgba(33, 30, 28, .55); }
 .minibar .wrap { display: flex; align-items: center; gap: 2rem; min-height: 4.1rem; }
-.minibar-logo { flex: none; width: 11rem; }
+.minibar-logo {
+  flex: none; width: 11rem;
+  opacity: 0; visibility: hidden; transform: translateY(-.4rem);
+  transition: opacity 300ms var(--p-ease), transform 300ms var(--p-ease), visibility 0s 300ms;
+}
+.logo-gone .minibar-logo { opacity: 1; visibility: visible; transform: none; transition: opacity 300ms var(--p-ease), transform 300ms var(--p-ease), visibility 0s; }
 .minibar-logo img { width: 100%; height: auto; }
 .minibar nav { flex: 1; }
 .minibar ul { display: flex; gap: 1.6rem; list-style: none; margin: 0; padding: 0; }
@@ -181,7 +184,7 @@ html:has(.polish) { scrollbar-color: #b9b1a8 #faf9f6; scroll-padding-top: 5.5rem
 .polish .dock a:last-child { background: #fff; color: var(--p-red); border-inline-start: 1px solid var(--p-line); }
 
 @media (prefers-reduced-motion: reduce) {
-  .minibar, .polish .dock, .polish .doc-sheet img, .polish .quick-contact .intro-primary { transition: none; }
+  .minibar-logo, .polish .dock, .polish .doc-sheet img, .polish .quick-contact .intro-primary { transition: none; }
 }
 
 /* ---------- breakpoints ---------- */
@@ -196,12 +199,16 @@ html:has(.polish) { scrollbar-color: #b9b1a8 #faf9f6; scroll-padding-top: 5.5rem
   .polish .about-quote { position: static; max-width: 30rem; }
 }
 @media (max-width: 860px) {
-  .minibar { display: none; }
+  .minibar .wrap { min-height: 3.1rem; justify-content: center; }
+  .minibar-logo, .minibar-call { display: none; }
+  .minibar nav { flex: none; }
+  .minibar ul { gap: .3rem 1.1rem; flex-wrap: wrap; justify-content: center; }
+  .minibar nav a { min-height: 2.75rem; font-size: .98rem; }
   .polish .dock { display: grid; }
   .polish .site-foot { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
 }
 @media (max-width: 700px) {
-  .polish .site-head .brand--signature { width: 100%; }
+  body.polish.logo-led .site-head .brand--signature { width: min(100%, 19rem); }
   .polish .hero-facts { grid-template-columns: minmax(0, 1fr); margin-inline: 0; text-align: start; }
   .polish .hero-facts li { padding: .75rem .25rem; text-align: start; }
   .polish .hero-facts li + li { border-inline-start: 0; border-top: 1px solid var(--p-line); }
