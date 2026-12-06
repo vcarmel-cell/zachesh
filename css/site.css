@@ -487,3 +487,61 @@ html { scrollbar-color: var(--ink-soft) var(--card); }
 .legal h2 { font: 700 2rem/1 var(--display); margin-top: 2.5rem; padding-top: 0.6rem; border-top: 2px solid var(--ink); }
 .legal p, .legal li { margin-top: 0.9rem; color: var(--ink-soft); }
 .legal ul { padding-inline-start: 1.25rem; }
+
+/* Flame-led brand and clearer equipment icons */
+.site-head .brand--flame {
+  flex: 0 0 auto; gap: 0.55rem; background: #fffaf5; color: #a21823;
+  padding: 0.48rem 0.72rem; border-radius: 0.65rem; border-block-end: 3px solid #ffca42;
+}
+.brand--flame .brand-icon { width: 2.75rem; height: 2.75rem; display: block; }
+.brand-wordmark { display: grid; justify-items: center; }
+.brand-wordmark b { line-height: 0.92; font-size: 2.05rem; }
+.brand-wordmark small { font: 700 0.75rem/1.1 var(--body); letter-spacing: 0.1em; margin-top: 0.24rem; }
+.log-row > svg {
+  width: 2.8rem; height: 2.8rem; padding: 0.28rem; border-radius: 0.65rem;
+  box-sizing: border-box; background: #fff5d8; color: #861c22;
+}
+.rack .face--front { background: #fff8e7; }
+.rack .ptag:hover .face--front { background: #fff0cb; }
+.rack .face--front > svg {
+  box-sizing: border-box; display: block; flex: none;
+  width: 5rem; height: 5rem; padding: 0.42rem; margin: 0.15rem auto 0.8rem;
+  border-radius: 1.05rem; border: 1px solid #edd29a;
+  background: #ffe4a2; color: #861c22;
+}
+.rack .face--front .h { color: #761a20; }
+.rack .face .turn { color: #761a20; }
+.rack > li:nth-child(n) > .ptag[aria-expanded="false"] { transform: none; }
+.rack > li:nth-child(n) { padding-top: 2.4rem; }
+.rack > li:nth-child(n)::before { height: 2.6rem; }
+@media (max-width:700px) {
+  .log-row > svg { width: 2.4rem; height: 2.4rem; }
+  .rack .face--front > svg { width: 4.4rem; height: 4.4rem; }
+}
+@media (max-width:390px) {
+  .site-head .wrap { gap: 0.5rem; }
+  .site-head .brand--flame { padding-inline: .48rem; }
+  .brand-wordmark b { font-size: 1.85rem; }
+  .brand--flame .brand-icon { width: 2.25rem; height: 2.25rem; }
+}
+
+/* Identical English signature artwork in the masthead and the featured panel. */
+.site-head .brand--signature {
+  display: block; flex: 0 0 auto; width: clamp(8.4rem, 17vw, 13.4rem);
+  border-radius: 0.65rem; background: #fff; padding: .35rem .45rem;
+  box-shadow: 0 0.1rem 0.65rem #4c080b3a;
+}
+.brand--signature img, .hero-brand-panel img { display: block; width: 100%; height: auto; }
+.hero-brand-panel {
+  align-self: center; justify-self: center; width: min(100%, 38rem);
+  background: #fff; border-radius: clamp(0.75rem, 2vw, 1.3rem);
+  padding: clamp(0.7rem, 2vw, 1.65rem);
+  border: 1px solid #fff5ed; box-shadow: 0 1rem 3rem #43090e50;
+}
+@media (max-width: 860px) {
+  .hero-brand-panel { width: min(100%, 29rem); }
+}
+@media (max-width: 390px) {
+  .site-head .wrap { gap: 0.5rem; }
+  .site-head .brand--signature { width: 8.2rem; }
+}

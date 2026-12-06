@@ -1,0 +1,124 @@
+/* Red and yellow from the existing mark. Neutral backgrounds keep the page light. */
+.brand-palette {
+  --brand-red: #bd151b;
+  --brand-yellow: #ffcc24;
+  --brand-warm: #fff8de;
+  --brand-hairline: #eae6df;
+  --brand-faint-red: #fff3f1;
+  --intro-brand: var(--brand-red);
+  --intro-text: #211e1c;
+  --intro-muted: #534d47;
+}
+.brand-palette .site-head { border-bottom: 0; }
+.brand-palette .site-nav {
+  border-top: 1px solid var(--brand-hairline);
+  width: min(100%, 54rem); justify-content: center;
+  padding-block: .58rem .22rem;
+}
+.brand-palette .site-nav a:not(.btn) { font-weight: 700; }
+.brand-palette .site-nav a:not(.btn):hover { border-bottom-color: var(--brand-red); }
+.brand-palette .hero { background: #fff; border-block: 1px solid var(--brand-hairline); }
+.brand-palette .intro-label { border-top-color: var(--brand-yellow); }
+.brand-palette .quick-contact .intro-secondary { border-color: #e8d7d4; color: var(--brand-red); }
+.brand-palette .quick-contact .intro-secondary:last-child { background: var(--brand-warm); border-color: #eed996; }
+.brand-palette .quick-contact .intro-secondary:hover { background: var(--brand-faint-red); }
+.brand-palette .band-head h2::after, .brand-palette .contact-light h2::after {
+  content: ""; display: block; width: 2.45rem; height: .25rem;
+  margin-top: .6rem; border-radius: 999px; background: var(--brand-yellow);
+}
+.brand-palette .band--tag { background: #f9f8f6; }
+.brand-palette #services .log { border-top-color: var(--brand-red); }
+.brand-palette .log-row > svg { color: var(--brand-red); background: var(--brand-warm); }
+.brand-palette .cert-section { background: var(--brand-warm); border-color: #f1e3a9; }
+.brand-palette .cert-section .cert-copy { max-width: 52rem; }
+.brand-palette .cert h2 { max-width: 24ch; }
+.brand-palette .forms-block {
+  background: #fff; border-color: #efdfaa;
+  border-inline-start: .3rem solid var(--brand-red);
+  padding: 1rem 1.2rem; border-radius: .65rem;
+}
+.brand-palette .forms-block li { border-color: #f3df9b; background: var(--brand-warm); font-weight: 700; }
+.brand-palette .forms-block a { color: var(--brand-red); }
+.brand-palette .rack > li::after { background: #dcd7cf; }
+.brand-palette .rack > li::before { background: #bcb6ac; }
+.brand-palette .rack .face--front { background: #f9f8f6; }
+.brand-palette .rack .ptag:hover .face--front { background: var(--brand-warm); }
+.brand-palette .rack .face--front .h, .brand-palette .face .turn { color: var(--intro-text); }
+.brand-palette .rack .face--front > svg { color: var(--brand-red); background: var(--brand-warm); border-color: #eee0ae; }
+.brand-palette .contact-light { background: #fff; border-color: var(--brand-hairline); }
+.brand-palette .contact-grid a { background: #faf9f7; border-color: var(--brand-hairline); }
+.brand-palette .contact-grid a:hover { background: var(--brand-warm); border-color: #eed996; }
+.brand-palette .contact-icon { color: var(--brand-red); background: var(--brand-faint-red); }
+.brand-palette .contact-grid li:nth-child(2) .contact-icon { background: var(--brand-warm); }
+.brand-palette .site-foot { background: #f9f8f6; border-color: var(--brand-hairline); }
+
+/* Put certificates and the next action first while leaving the signature artwork intact. */
+.home-refresh.brand-palette .site-nav li:first-child { display: list-item; }
+.home-refresh.brand-palette .site-nav a[href="#certs"] { color: var(--brand-red); }
+.home-refresh.logo-led.brand-palette .hero h1 {
+  font-size: clamp(1.45rem, 2.65vw, 2.25rem);
+  font-weight: 650;
+  line-height: 1.24;
+  color: #38342f;
+  max-width: 29ch;
+}
+.brand-palette .quick-contact .intro-primary,
+.brand-palette .quick-contact .intro-secondary { gap: .45rem; min-height: 2.85rem; }
+.brand-palette .quick-contact .intro-primary { border-color: var(--brand-red); background: var(--brand-red); color: #fff; }
+.brand-palette .quick-contact .intro-primary:hover { background: #9c1017; }
+.brand-palette .quick-contact .intro-secondary:last-child { background: #fff; border-color: #e8d7d4; }
+.brand-palette .quick-contact .intro-secondary:last-child:hover { background: var(--brand-faint-red); }
+.brand-palette .cert-section { padding-block: clamp(2rem, 5vw, 4.15rem); }
+.brand-palette .cert-section .cert {
+  grid-template-columns: minmax(0, 1fr) minmax(0, .92fr);
+  align-items: center;
+  gap: clamp(1.25rem, 5vw, 4.25rem);
+}
+.brand-palette .cert-copy p:last-child, .brand-palette .forms-block p { color: var(--intro-muted); }
+.brand-palette .forms-block { margin-top: 0; }
+.brand-palette .forms-block p { margin-block: .35rem .7rem; }
+.brand-palette .forms-block ul { margin-block: .75rem; }
+.brand-palette .annual-note {
+  padding: .65rem .95rem;
+  margin-block: 0 1.25rem;
+  border-inline-start: .2rem solid var(--brand-yellow);
+  color: var(--intro-muted);
+}
+.brand-palette .annual-note strong { color: var(--intro-text); }
+@media (max-width: 740px) {
+  .home-refresh.brand-palette .site-head .wrap { gap: .55rem; padding-block: .85rem .55rem; }
+  .home-refresh.logo-led.brand-palette .hero-grid { padding-block: 1.5rem 1.65rem; }
+  .brand-palette .hero-lede { margin-top: .7rem; }
+  .brand-palette .hero-actions { margin-top: 1rem; }
+  .brand-palette .cert-section .cert { grid-template-columns: minmax(0, 1fr); }
+}
+
+
+.brand-palette .company-about .band-head { margin-bottom: 1.25rem; }
+.brand-palette .company-profile {
+  max-width: 67ch;
+  color: var(--intro-muted);
+  font-size: clamp(1.05rem, 1.55vw, 1.2rem);
+  line-height: 1.65;
+}
+.brand-palette .company-profile p + p { margin-block-start: .95rem; }
+
+
+/* Keep the artwork and headline together; navigation belongs at the end of the introduction. */
+.home-refresh.logo-led.brand-palette .site-head .wrap {
+  padding-block: clamp(.85rem, 2.5vw, 1.65rem) .25rem;
+}
+.home-refresh.brand-palette .hero { border-block: 0; }
+.home-refresh.logo-led.brand-palette .hero-grid {
+  padding-block: clamp(.75rem, 1.6vw, 1.4rem) clamp(1.2rem, 2.7vw, 2.3rem);
+}
+.home-refresh.brand-palette .hero .intro-label {
+  border: 0; padding: 0; margin-block-end: .45rem; color: var(--intro-muted);
+}
+.home-refresh.brand-palette .hero-lede { margin-top: .75rem; }
+.home-refresh.brand-palette .hero-actions { margin-top: 1rem; }
+.home-refresh.brand-palette .intro-nav { border: 0; padding-block: 0 1.1rem; }
+.home-refresh.brand-palette .intro-nav a:not(.btn) {
+  display: inline-flex; align-items: center; min-height: 2.6rem; padding-block: .25rem;
+}
+.home-refresh.brand-palette .intro-nav ul { display: flex; flex-wrap: wrap; row-gap: .1rem; }

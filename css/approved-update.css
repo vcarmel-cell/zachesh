@@ -1,0 +1,66 @@
+.approved-update { color: #302d2b; font-family: var(--body); }
+.approved-update .site-head .brand--signature { width: min(100%, 54rem); }
+.approved-update .hero .intro-label {
+  margin: .52rem auto 0;
+  font-weight: 600;
+  color: var(--intro-muted);
+}
+.approved-update .hero .hero-copy h1 {
+  color: #38342f;
+  font: 650 clamp(1.45rem, 2.8vw, 2.25rem)/1.24 var(--body);
+}
+.approved-update .hero-copy .hero-lede { font-size: clamp(1.05rem, 1.6vw, 1.2rem); max-width: 53ch; }
+.approved-update .hero .intro-nav a:not(.btn) { font-weight: 650; }
+.approved-update .quick-contact .intro-primary,
+.approved-update .quick-contact .intro-secondary { font-weight: 700; }
+.approved-update .quick-contact .intro-primary { background: #bd151b; }
+.approved-update .band { padding-block: clamp(2.5rem, 5.3vw, 4.35rem); background: #fff; }
+.approved-update .light-section { background: #faf9f6; border-block: 1px solid #f2efe9; }
+.approved-update .section-intro { margin-bottom: 1.4rem; }
+.approved-update .section-intro.wrap { margin-bottom: 0; }
+.approved-update .section-intro h2,
+.approved-update .contact-light .section-intro h2 { 
+  font: 650 clamp(1.5rem, 2.7vw, 2.15rem)/1.22 var(--body);
+  color: #38342f;
+  margin-bottom: .7rem;
+}
+.approved-update .contact-light .section-intro h2::after { display: none; }
+.approved-update .section-intro p,
+.approved-update .customer-note p,
+.approved-update .company-profile {
+  max-width: 68ch;
+  color: var(--intro-muted);
+  line-height: 1.65;
+}
+.approved-update .section-intro p + p { margin-top: .65rem; }
+.approved-update .service-list,
+.approved-update .equipment-grid,
+.approved-update .professional-docs {
+  display: grid; list-style: none; padding: 0; gap: 1rem; margin: 0;
+}
+.approved-update .service-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.approved-update .service-list > li { display: flex; align-items: flex-start; gap: .8rem; padding: .85rem 0; border-top: 1px solid #eeeae5; }
+.approved-update .service-list svg,
+.approved-update .equipment-card > svg { display: block; color: var(--brand-red); width: 2.1rem; height: 2.1rem; flex: none; }
+.approved-update .service-list h3, .approved-update .equipment-card h3, .approved-update .customer-note h3 { 
+  font: 700 1.15rem/1.3 var(--body); color: #38342f; margin: 0 0 .25rem;
+}
+.approved-update .service-list p, .approved-update .equipment-card p { color: var(--intro-muted); }
+.approved-update .customer-note { background: #faf9f6; border-inline-start: 2px solid #f2ca47; padding: 1rem 1.15rem; margin-top: 1.4rem; }
+.approved-update .equipment-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.approved-update .equipment-card { padding: 1.15rem; border: 1px solid #eeeae5; border-radius: .65rem; background: #fdfcfb; }
+.approved-update .equipment-card > svg { margin-block-end: .7rem; }
+.approved-update .equipment-card > ul { margin: .55rem 0 0; padding-inline-start: 1.2rem; font-size: 1rem; }
+.approved-update .catalog-contact { margin-top: 1.4rem; }
+.approved-update .section-intro a, .approved-update .catalog-contact a, .approved-update .professional-docs a { color: #a6171d; text-underline-offset: .16em; }
+.approved-update .professional-docs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.approved-update .professional-docs li { border: 1px solid #eeeae5; border-radius: .55rem; padding: .9rem 1rem; background: #fdfcfb; }
+.approved-update .professional-docs a { display: block; min-height: 2.75rem; }
+@media (max-width: 800px) {
+  .approved-update .equipment-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .approved-update .service-list, .approved-update .equipment-grid, .approved-update .professional-docs { grid-template-columns: minmax(0, 1fr); }
+  .approved-update .intro-nav ul { column-gap: .75rem; }
+  .approved-update .quick-contact a { justify-content: center; }
+}

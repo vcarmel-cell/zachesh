@@ -1,4 +1,6 @@
 *.pdf
+!assets/documents/*.pdf
 PRODUCT.md
 DESIGN.md
 .impeccable/
+Zach/
